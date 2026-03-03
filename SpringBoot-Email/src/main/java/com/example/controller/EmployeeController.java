@@ -1,0 +1,29 @@
+package com.example.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.entity.Employee;
+import com.example.service.EmployeeService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/employees")
+public class EmployeeController {
+
+	private final EmployeeService service;
+
+	public EmployeeController(EmployeeService service) {
+		this.service = service;
+	}
+
+	@PostMapping
+	public Employee createEmployee(@Valid@RequestBody Employee employee) {
+		return service.createEmployee(employee);
+
+	}
+
+}
